@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab &amp; Antara | Wedding Invitation</title>
+<meta name="description" content="The Mondal and Saha families invite you to the wedding of Lab and Antara. 20 January 2027, Contai, West Bengal.">
+<meta property="og:title" content="Lab & Antara | Wedding Invitation">
+<meta property="og:description" content="Join us in celebrating the wedding of Lab and Antara.">
+<meta property="og:image" content="images/photo6.jpg">
+<meta name="theme-color" content="#3b0812">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Serif+Bengali:wght@400;600&family=Noto+Serif+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="locked">
+
+<!-- Ornament sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="corner" viewBox="0 0 100 100">
+    <g fill="none" stroke="currentColor" stroke-width="1.4">
+      <path d="M2 98V2h96"/>
+      <path d="M12 88V12h76"/>
+      <path d="M12 12C46 12 46 46 12 46"/>
+      <path d="M12 12C12 46 46 46 46 12"/>
+      <path d="M26 26l8-8 8 8-8 8z"/>
+    </g>
+    <circle cx="12" cy="12" r="4" fill="currentColor"/>
+    <circle cx="98" cy="2" r="2" fill="currentColor"/><circle cx="2" cy="98" r="2" fill="currentColor"/>
+  </symbol>
+  <symbol id="mandala" viewBox="0 0 200 200">
+    <g fill="none" stroke="currentColor" stroke-width=".8">
+      <circle cx="100" cy="100" r="98"/><circle cx="100" cy="100" r="92" stroke-dasharray="2 4"/><circle cx="100" cy="100" r="70"/><circle cx="100" cy="100" r="40"/>
+      <ellipse cx="100" cy="30" rx="10" ry="26"/>
+      <ellipse cx="100" cy="30" rx="10" ry="26" transform="rotate(30 100 100)"/>
+      <ellipse cx="100" cy="30" rx="10" ry="26" transform="rotate(60 100 100)"/>
+      <ellipse cx="100" cy="30" rx="10" ry="26" transform="rotate(90 100 100)"/>
+      <ellipse cx="100" cy="30" rx="10" ry="26" transform="rotate(120 100 100)"/>
+      <ellipse cx="100" cy="30" rx="10" ry="26" transform="rotate(150 100 100)"/>
+      <ellipse cx="100" cy="30" rx="10" ry="26" transform="rotate(180 100 100)"/>
+      <ellipse cx="100" cy="30" rx="10" ry="26" transform="rotate(210 100 100)"/>
+      <ellipse cx="100" cy="30" rx="10" ry="26" transform="rotate(240 100 100)"/>
+      <ellipse cx="100" cy="30" rx="10" ry="26" transform="rotate(270 100 100)"/>
+      <ellipse cx="100" cy="30" rx="10" ry="26" transform="rotate(300 100 100)"/>
+      <ellipse cx="100" cy="30" rx="10" ry="26" transform="rotate(330 100 100)"/>
+    </g>
+  </symbol>
+</svg>
+
+<div id="progress" aria-hidden="true"></div>
+
+<!-- Intro: envelope -->
+<div id="intro" role="dialog" aria-label="Open invitation">
+  <p id="greet" class="intro-greet" hidden></p>
+  <div class="envelope" id="envelope">
+    <div class="env-back"></div>
+    <div class="env-card">
+      <p class="om">॥ श्री गणेशाय नमः ॥</p>
+      <h1 class="script">Lab &amp; Antara</h1>
+      <p class="sub" data-i18n="intro_sub">Two families cordially invite you</p>
+    </div>
+    <svg class="env-front" viewBox="0 0 100 66.7" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="gf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a1a30"/><stop offset="1" stop-color="#5e0f20"/></linearGradient></defs><polygon points="0,0 50,36 100,0 100,66.7 0,66.7" fill="url(#gf)"/></svg>
+    <svg class="env-flap" viewBox="0 0 100 36" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a22239"/><stop offset="1" stop-color="#7a1428"/></linearGradient></defs><polygon points="0,0 100,0 50,36" fill="url(#gl)"/></svg>
+    <button class="seal" id="openBtn" aria-label="Open invitation">L&amp;A</button>
+  </div>
+  <p class="tap-hint" data-i18n="intro_hint">Tap the seal to open</p>
+</div>
+
+<canvas id="petals" aria-hidden="true"></canvas>
+<div id="fx" aria-hidden="true"></div>
+
+<nav class="nav" aria-label="Sections">
+  <a href="#home" data-i18n="nav_home">Home</a><a href="#couple" data-i18n="nav_couple">Couple</a><a href="#events" data-i18n="nav_events">Events</a><a href="#gallery" data-i18n="nav_gallery">Gallery</a><a href="#venue" data-i18n="nav_venue">Venue</a><a href="#rsvp" data-i18n="nav_rsvp">RSVP</a>
+</nav>
+<div class="lang" role="group" aria-label="Language">
+  <button data-lang="en" class="on">EN</button><button data-lang="bn">বাং</button><button data-lang="hi">हिं</button>
+</div>
+<button class="music" id="musicBtn" aria-label="Toggle background music" aria-pressed="false"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
+<audio id="bgm" loop preload="none" src="music.mp3"></audio>
+
+<!-- HERO -->
+<header id="home" class="hero">
+  <svg class="corner tl" aria-hidden="true"><use href="#corner"/></svg>
+  <svg class="corner tr" aria-hidden="true"><use href="#corner"/></svg>
+  <svg class="corner bl" aria-hidden="true"><use href="#corner"/></svg>
+  <svg class="corner br" aria-hidden="true"><use href="#corner"/></svg>
+  <div class="hero-grid">
+    <div class="hero-photo-wrap reveal">
+      <svg class="mandala" aria-hidden="true"><use href="#mandala"/></svg>
+      <figure class="hero-photo"><img data-parallax="0.06" src="images/photo5.jpg" alt="Lab and Antara together" fetchpriority="high"></figure>
+    </div>
+    <div class="hero-inner reveal">
+      <p class="mantra">॥ Om Shri Ganeshaya Namah ॥</p>
+      <p class="eyebrow" data-i18n="eyebrow">Wedding Invitation</p>
+      <h1 class="names script foil">Lab <span class="amp">&amp;</span> Antara</h1>
+      <p class="blessing" data-i18n="blessing">With the divine blessings of Lord Ganesha, the Mondal and Saha families joyfully invite you to celebrate the wedding of their beloved children.</p>
+      <div class="date-pill"><span>20 January 2027</span><i></i><span>Contai, West Bengal</span></div>
+      <div id="countdown" class="countdown" aria-live="polite">
+        <div><b id="cd-d" class="foil">00</b><small data-i18n="cd_d">Days</small></div>
+        <div><b id="cd-h" class="foil">00</b><small data-i18n="cd_h">Hours</small></div>
+        <div><b id="cd-m" class="foil">00</b><small data-i18n="cd_m">Minutes</small></div>
+        <div><b id="cd-s" class="foil">00</b><small data-i18n="cd_s">Seconds</small></div>
+      </div>
+      <a href="#rsvp" class="btn" data-i18n="rsvp_now">RSVP Now</a>
+    </div>
+  </div>
+  <a href="#couple" class="scroll" aria-label="Scroll down"><span></span></a>
+</header>
+<div class="motif" aria-hidden="true"></div>
+
+<!-- COUPLE -->
+<section id="couple" class="section">
+  <div class="container">
+    <h2 class="title reveal" data-i18n="couple_title">Two Souls, One Journey</h2>
+    <div class="divider"><span>❖</span></div>
+    <p class="verse reveal">Do dilon ka milna hai, do parivaaron ka pyaar,<br>Aapke aashirwad se sajega, khushiyon ka sansaar.</p>
+    <div class="couple">
+      <article class="person reveal">
+        <figure class="arch"><img src="images/photo1.jpg" alt="Lab, the groom" loading="lazy" style="object-position:50% 8%"></figure>
+        <p class="role" data-i18n="groom">The Groom</p>
+        <h3 class="script big">Lab</h3>
+        <p class="parents">Son of<br><strong>Mr. Rajesh Mondal</strong><br>&amp; <strong>Mrs. Pushpa Mondal</strong></p>
+      </article>
+      <div class="and reveal">&amp;</div>
+      <article class="person reveal">
+        <figure class="arch"><img src="images/photo3.jpg" alt="Antara, the bride" loading="lazy" style="object-position:50% 20%"></figure>
+        <p class="role" data-i18n="bride">The Bride</p>
+        <h3 class="script big">Antara</h3>
+        <p class="parents">Daughter of<br><strong>Mr. Tushar Saha</strong><br>&amp; <strong>Mrs. Mita Saha</strong></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Feature photo band -->
+<section class="band" aria-label="Lab and Antara">
+  <img data-parallax="0.1" src="images/photo6.jpg" alt="Lab and Antara seated together" loading="lazy">
+  <div class="band-text">
+    <p class="role" data-i18n="save_date">Save the date</p>
+    <h2 class="script foil">20 January 2027</h2>
+  </div>
+</section>
+
+<!-- Note from families -->
+<section class="section">
+  <div class="container">
+    <div class="note reveal">
+      <h2 class="title" data-i18n="note_title">A Note from Our Families</h2>
+      <div class="divider"><span>❖</span></div>
+      <p class="q" data-i18n="note_text">Marriage is the union of two hearts and two families. As Lab and Antara begin this beautiful journey together, we seek your blessings and warm presence to make every moment memorable.</p>
+    </div>
+  </div>
+</section>
+<div class="motif" aria-hidden="true"></div>
+
+<!-- EVENTS -->
+<section id="events" class="section dark">
+  <div class="container">
+    <h2 class="title reveal" data-i18n="events_title">Wedding Programme</h2>
+    <div class="divider"><span>❖</span></div>
+
+    <div class="rituals">
+      <article class="ritual reveal">
+        <p class="role" data-i18n="groom_side">Groom's Side</p>
+        <h3 class="script" data-i18n="mondal_fam">The Mondal Family</h3>
+        <p class="day" data-i18n="day1">Saturday, 16 January 2027</p>
+        <ul class="ritual-list">
+          <li><time>9:00 AM</time><span>Narayan Puja</span></li>
+          <li><time>11:30 AM</time><span>Marwa Sthapna &amp; Pujan</span></li>
+          <li><time>3:30 PM</time><span>Mati Mathkor</span></li>
+          <li><time>5:00 PM</time><span>Grithdhari</span></li>
+        </ul>
+      </article>
+      <article class="ritual reveal">
+        <p class="role" data-i18n="bride_side">Bride's Side</p>
+        <h3 class="script" data-i18n="saha_fam">The Saha Family</h3>
+        <p class="day" data-i18n="day2">Wednesday, 20 January 2027</p>
+        <ul class="ritual-list">
+          <li><time>&#10022;</time><span>Briddhi</span></li>
+          <li><time>&#10022;</time><span>Haldi</span></li>
+        </ul>
+        <p class="note-s" data-i18n="time_note">Timings will be shared by the family.</p>
+      </article>
+    </div>
+
+    <div class="grand reveal">
+      <p class="role" data-i18n="grand_role">Wednesday, 20 January 2027 &middot; Evening</p>
+      <h3 class="foil" data-i18n="grand_title">Wedding Ceremony &amp; Reception</h3>
+      <p data-i18n="grand_text">Join us as we exchange vows and celebrate together.</p>
+      <a class="btn ghost" id="calBtn" href="#" data-i18n="add_cal">Add All to Calendar</a>
+    </div>
+
+    <div class="dress reveal">
+      <p class="role" data-i18n="dress_title">Dress Code</p>
+      <div class="swatches" aria-hidden="true"><i style="background:#8b1a2b"></i><i style="background:#5a0f1f"></i><i style="background:#d4af37"></i><i style="background:#0f5a32"></i></div>
+      <p data-i18n="dress_text">Traditional Indian attire. Reds, maroons and golds are most welcome.</p>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" class="section">
+  <div class="container">
+    <h2 class="title reveal" data-i18n="gallery_title">Our Moments</h2>
+    <div class="divider"><span>❖</span></div>
+    <div class="gallery">
+      <button class="g g-a reveal" data-src="images/photo5.jpg"><img src="images/photo5.jpg" alt="Lab and Antara under the chandelier" loading="lazy" style="object-position:50% 25%"><span class="cap">Forever begins</span></button>
+      <button class="g g-b reveal" data-src="images/photo2.jpg"><img src="images/photo2.jpg" alt="Lab and Antara on the stairs" loading="lazy" style="object-position:50% 25%"><span class="cap">Written in the stars</span></button>
+      <button class="g g-c reveal" data-src="images/photo4.jpg"><img src="images/photo4.jpg" alt="Antara smiling" loading="lazy" style="object-position:60% 45%"><span class="cap">Two hearts, one story</span></button>
+      <button class="g g-d reveal" data-src="images/photo6.jpg"><img src="images/photo6.jpg" alt="Lab and Antara seated" loading="lazy" style="object-position:45% 30%"><span class="cap">Our happiest chapter</span></button>
+    </div>
+  </div>
+</section>
+<div id="lightbox" hidden role="dialog" aria-label="Photo viewer">
+  <button class="x" aria-label="Close">&times;</button>
+  <button class="pv" aria-label="Previous">&#8249;</button>
+  <img alt="">
+  <button class="nx" aria-label="Next">&#8250;</button>
+</div>
+
+<!-- VENUE -->
+<section id="venue" class="section tint">
+  <div class="container narrow">
+    <h2 class="title reveal" data-i18n="venue_title">The Venue</h2>
+    <div class="divider"><span>❖</span></div>
+    <p class="venue-for" data-i18n="venue_for">Wedding Ceremony &amp; Reception &middot; 20 January 2027</p>
+    <div class="card venue reveal">
+      <h3>Pranranjan Bhaban</h3>
+      <p>Caltex More, Contai,<br>Purba Medinipur, East Midnapore,<br>West Bengal</p>
+      <div class="btn-row">
+        <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Pranranjan+Bhaban+Caltex+More+Contai+West+Bengal" data-i18n="directions">Get Directions</a>
+        <a class="btn outline" id="shareLoc" target="_blank" rel="noopener" href="#" data-i18n="share_loc">Share Location</a>
+      </div>
+    </div>
+    <div class="map reveal">
+      <iframe title="Map of Pranranjan Bhaban, Contai" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Pranranjan%20Bhaban%2C%20Caltex%20More%2C%20Contai%2C%20West%20Bengal&amp;output=embed"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- FAMILIES -->
+<section class="section">
+  <div class="container">
+    <h2 class="title reveal" data-i18n="fam_title">With Love &amp; Blessings</h2>
+    <div class="divider"><span>❖</span></div>
+    <p class="verse reveal" data-i18n="fam_verse">Two families, one celebration.</p>
+    <div class="families">
+      <article class="card reveal">
+        <h3 class="script">The Mondal Family</h3>
+        <p class="role" data-i18n="blessed_by">Blessed by</p>
+        <p>Mr. Rajesh Mondal &amp; Mrs. Pushpa Mondal</p>
+        <p class="role" data-i18n="with_love">With the love and blessings of</p>
+        <p>Mr. Binod Mondal, Mrs. Sangita Mondal &amp; Kalawati Devi</p>
+        <p class="role" data-i18n="address">Address</p>
+        <p>Halisahar Malincha Kalitala,<br>North 24 Parganas, West Bengal</p>
+      </article>
+      <article class="card reveal">
+        <h3 class="script">The Saha Family</h3>
+        <p class="role" data-i18n="blessed_by">Blessed by</p>
+        <p>Mr. Tushar Saha &amp; Mrs. Mita Saha</p>
+        <p class="role" data-i18n="with_love">With the love and blessings of</p>
+        <p>Mr. Arnab Saha, Mrs. Aditi Talukdar Saha &amp; Master Ayushman Saha</p>
+        <p class="role" data-i18n="address">Address</p>
+        <p>Usha Nibas, Belabhumi, Contai,<br>East Midnapore, West Bengal</p>
+      </article>
+    </div>
+  </div>
+</section>
+<!-- BLESSINGS -->
+<section id="bless" class="section tint bless">
+  <div class="container narrow">
+    <h2 class="title reveal" data-i18n="bless_title">Shower Your Blessings</h2>
+    <div class="divider"><span>❖</span></div>
+    <p class="verse reveal" data-i18n="bless_verse">Tap anywhere in this space to send flowers, diyas and love to the couple.</p>
+    <div class="bless-zone reveal" id="blessZone">
+      <button class="bless-btn" id="blessBtn" type="button" aria-label="Send blessings">
+        <span class="bless-ico" aria-hidden="true">🪔</span>
+        <span data-i18n="bless_btn">Send Blessings</span>
+      </button>
+      <p class="bless-count" aria-live="polite"><b id="blessN">0</b> <span data-i18n="bless_label">blessings sent by you</span></p>
+    </div>
+  </div>
+</section>
+<div class="motif" aria-hidden="true"></div>
+
+<!-- RSVP -->
+<section id="rsvp" class="section dark">
+  <div class="container narrow">
+    <h2 class="title reveal" data-i18n="rsvp_title">Kindly Respond</h2>
+    <div class="divider"><span>❖</span></div>
+    <p class="verse reveal" data-i18n="rsvp_verse">Your gracious presence and blessings will make our celebration truly special.</p>
+    <form id="rsvpForm" class="form reveal">
+      <label><span data-i18n="f_name">Your name</span><input name="name" required autocomplete="name"></label>
+      <label><span data-i18n="f_guests">Number of guests</span><input name="guests" type="number" min="1" max="20" value="1" required></label>
+      <label><span data-i18n="f_attend">Will you attend?</span>
+        <select name="attend">
+          <option>Joyfully accepts</option>
+          <option>Regretfully declines</option>
+        </select>
+      </label>
+      <label><span data-i18n="f_msg">Message for the couple (optional)</span><textarea name="msg" rows="3"></textarea></label>
+      <button class="btn" type="submit" data-i18n="send_wa">Send via WhatsApp</button>
+    </form>
+    <p class="contact reveal"><span data-i18n="contact">For any queries, call</span> <a href="tel:+918777075404">8777075404</a> / <a href="tel:+919883804655">9883804655</a></p>
+    <p class="share reveal"><button class="btn ghost" id="shareBtn" type="button" data-i18n="share_btn">Share Invitation</button></p>
+  </div>
+</section>
+
+<footer class="footer">
+  <p class="mantra">॥ Vakratunda Mahakaya, Suryakoti Samaprabha, Nirvighnam Kuru Me Deva, Sarva Karyeshu Sarvada ॥</p>
+  <p data-i18n="foot_text">We look forward to celebrating this joyous occasion with you.</p>
+  <p class="regards" data-i18n="regards">With warm regards,</p>
+  <h3 class="foil" data-i18n="foot_names">The Mondal &amp; Saha Families</h3>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
