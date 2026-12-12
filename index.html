@@ -102,7 +102,6 @@
         <div><b id="cd-m" class="foil">00</b><small data-i18n="cd_m">Minutes</small></div>
         <div><b id="cd-s" class="foil">00</b><small data-i18n="cd_s">Seconds</small></div>
       </div>
-      <a href="#rsvp" class="btn" data-i18n="rsvp_now">RSVP Now</a>
     </div>
   </div>
   <a href="#couple" class="scroll" aria-label="Scroll down"><span></span></a>
@@ -191,10 +190,10 @@
       <a class="btn ghost" id="calBtn" href="#" data-i18n="add_cal">Add All to Calendar</a>
     </div>
 
-    <div class="dress reveal">
-      <p class="role" data-i18n="dress_title">Dress Code</p>
-      <div class="swatches" aria-hidden="true"><i style="background:#8b1a2b"></i><i style="background:#5a0f1f"></i><i style="background:#d4af37"></i><i style="background:#0f5a32"></i></div>
-      <p data-i18n="dress_text">Traditional Indian attire. Reds, maroons and golds are most welcome.</p>
+    <div class="dress welcome reveal">
+      <p class="role" lang="sa" style="letter-spacing:.08em">॥ अतिथि देवो भव ॥</p>
+      <h3 class="foil" data-w="title" style="font-size:clamp(1.6rem,4vw,2.3rem);margin:.4em 0">With Folded Hands, We Welcome You</h3>
+      <p data-w="text">Your presence is the most precious gift to us. Come as family, share our joy, and bless our new beginning.</p>
     </div>
   </div>
 </section>
@@ -315,5 +314,21 @@
 </footer>
 
 <script src="script.js"></script>
+<script>
+(function(){
+  var W={
+    en:{title:"With Folded Hands, We Welcome You",text:"Your presence is the most precious gift to us. Come as family, share our joy, and bless our new beginning."},
+    bn:{title:"করজোড়ে আপনাকে স্বাগত জানাই",text:"আপনার উপস্থিতিই আমাদের কাছে সবচেয়ে মূল্যবান উপহার। আপনজন হয়ে আসুন, আমাদের আনন্দে সামিল হোন এবং আমাদের নতুন জীবনে আশীর্বাদ করুন।"},
+    hi:{title:"हाथ जोड़कर आपका स्वागत है",text:"आपकी उपस्थिति ही हमारे लिए सबसे अनमोल उपहार है। अपने बनकर आइए, हमारी खुशियों में शामिल होइए और हमारे नए जीवन को आशीर्वाद दीजिए।"}
+  };
+  var box=document.querySelector('.welcome'), group=document.querySelector('.lang');
+  function paint(){
+    var b=group.querySelector('button.on'), t=W[b&&b.dataset.lang]||W.en;
+    box.querySelectorAll('[data-w]').forEach(function(el){el.textContent=t[el.dataset.w];});
+  }
+  new MutationObserver(paint).observe(group,{subtree:true,attributes:true,attributeFilter:['class']});
+  paint();
+})();
+</script>
 </body>
 </html>
